@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>X Stream Saver Test Runner</title>
+    <style>
+        .spacer {
+            height: 100vh;
+            background: #f0f0f0;
+            border: 1px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        [data-testid="tweet"] {
+            border: 1px solid blue;
+            padding: 10px;
+            margin: 20px 0;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Test Runner</h1>
+    <div id="output"></div>
+
+    <div class="spacer">Scroll down to see tweets</div>
+
+    <!-- Mock Tweet 1 -->
+    <div data-testid="tweet">
+        <div data-testid="User-Name">Test User 1</div>
+        <div data-testid="tweetText">Hello World! This is a test tweet.</div>
+        <a href="/user1/status/123456"><time datetime="2025-12-12T10:00:00Z">2h</time></a>
+    </div>
+
+    <div class="spacer">Keep scrolling</div>
+
+    <!-- Mock Tweet 2 with Image -->
+    <div data-testid="tweet">
+        <div data-testid="User-Name">Test User 2</div>
+        <div data-testid="tweetText">Look at this image!</div>
+        <a href="/user2/status/789012"><time datetime="2025-12-12T12:00:00Z">1m</time></a>
+        <div data-testid="tweetPhoto">
+            <img src="https://example.com/image.jpg" alt="test image">
+        </div>
+    </div>
+
+    <script>
+        // Mock Chrome API
+        const sentMessages = [];
+        window.chrome = {
+            runtime: {
+                sendMessage: (msg) => {
+                    console.log('Message Sent:', msg);
+                    sentMessages.push(msg);
+                    const out = document.getElementById('output');
+                    out.innerHTML += `<div>Sent Batch: ${msg.items.length} items</div>`;
+                    msg.items.forEach(item => {
+                        out.innerHTML += `<pre>${JSON.stringify(item, null, 2)}</pre>`;
+                    });
+                }
+            }
+        };
+    </script>
+    <!-- Load content script (it will execute immediately) -->
+    <script src="../src/content.js"></script>
+</body>
+
+</html>

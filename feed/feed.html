@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X Stream Saver Feed</title>
+  <link rel="stylesheet" href="feed.css">
+</head>
+<body>
+  <div class="header">
+    <div class="filters">
+      <button id="filter-all" class="filter-btn active" data-filter="all">All</button>
+      <button id="filter-tweet" class="filter-btn" data-filter="tweet">Tweets</button>
+      <button id="filter-media" class="filter-btn" data-filter="media">Media</button>
+    </div>
+  </div>
+  
+  <div id="feed-container" class="feed-container">
+    <!-- Log items will be injected here -->
+  </div>
+  
+  <div id="empty-state" class="empty-state hidden">
+    No items found in last 10 mins.
+  </div>
+
+  <script src="feed.js"></script>
+</body>
+</html>

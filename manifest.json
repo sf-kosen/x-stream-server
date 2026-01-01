@@ -1,0 +1,41 @@
+{
+    "manifest_version": 3,
+    "name": "X Stream Saver",
+    "version": "1.0",
+    "description": "Saves viewed tweets/images/videos from X (Twitter) to a local feed.",
+    "permissions": [
+        "storage",
+        "sidePanel",
+        "alarms"
+    ],
+    "host_permissions": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+    ],
+    "background": {
+        "service_worker": "src/background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://x.com/*",
+                "https://twitter.com/*"
+            ],
+            "js": [
+                "src/content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "side_panel": {
+        "default_path": "feed/feed.html"
+    },
+    "action": {
+        "default_title": "Open X Stream Saver Feed"
+    },
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    }
+}
